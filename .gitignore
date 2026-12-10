@@ -5,3 +5,6 @@
 # Ignore gem files
 *.gem
 node_modules/
+# Library gem: consumers resolve their own dependencies
+/Gemfile.lock
+/vendor/
