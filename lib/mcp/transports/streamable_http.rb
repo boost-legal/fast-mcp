@@ -27,17 +27,17 @@ module FastMcp
       JSON_CONTENT_TYPE = 'application/json'
 
       SSE_HEADERS = {
-        'Content-Type' => SSE_CONTENT_TYPE,
-        'Cache-Control' => 'no-cache, no-store, must-revalidate',
-        'Connection' => 'keep-alive',
-        'X-Accel-Buffering' => 'no',
-        'Access-Control-Allow-Origin' => '*',
-        'Access-Control-Allow-Methods' => 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers' => 'Content-Type, Accept, MCP-Protocol-Version, MCP-Session-Id',
-        'Access-Control-Max-Age' => '86400',
-        'Keep-Alive' => 'timeout=600',
-        'Pragma' => 'no-cache',
-        'Expires' => '0'
+        'content-type' => SSE_CONTENT_TYPE,
+        'cache-control' => 'no-cache, no-store, must-revalidate',
+        'connection' => 'keep-alive',
+        'x-accel-buffering' => 'no',
+        'access-control-allow-origin' => '*',
+        'access-control-allow-methods' => 'GET, POST, OPTIONS',
+        'access-control-allow-headers' => 'Content-Type, Accept, MCP-Protocol-Version, MCP-Session-Id',
+        'access-control-max-age' => '86400',
+        'keep-alive' => 'timeout=600',
+        'pragma' => 'no-cache',
+        'expires' => '0'
       }.freeze
 
       attr_reader :app, :path, :sse_clients, :allowed_origins, :localhost_only, :allowed_ips, :sessions
@@ -294,7 +294,7 @@ module FastMcp
         accept_header = request.get_header('HTTP_ACCEPT') || ''
         unless accept_header.include?(SSE_CONTENT_TYPE)
           error_msg = 'Bad Request: Accept header must include text/event-stream'
-          return [400, { 'Content-Type' => JSON_CONTENT_TYPE },
+          return [400, { 'content-type' => JSON_CONTENT_TYPE },
                   [JSON.generate(create_error_response(-32_600, error_msg))]]
         end
 
@@ -310,7 +310,7 @@ module FastMcp
 
         unless valid_accept
           error_msg = 'Bad Request: Accept header must include application/json and text/event-stream'
-          return [400, { 'Content-Type' => JSON_CONTENT_TYPE },
+          return [400, { 'content-type' => JSON_CONTENT_TYPE },
                   [JSON.generate(create_error_response(-32_600, error_msg))]]
         end
 
@@ -342,7 +342,7 @@ module FastMcp
         if response.nil? || response.empty?
           # Return 202 Accepted for notifications with session ID
           session_id = get_or_create_session(request)
-          headers = { 'Content-Type' => JSON_CONTENT_TYPE, 'MCP-Session-Id' => session_id }
+          headers = { 'content-type' => JSON_CONTENT_TYPE, 'mcp-session-id' => session_id }
           [202, headers, ['']]
         else
           # Return JSON response or potentially SSE stream
@@ -361,7 +361,7 @@ module FastMcp
         session_id = get_or_create_session(request)
 
         # Return single JSON response with session ID header
-        headers = { 'Content-Type' => JSON_CONTENT_TYPE, 'MCP-Session-Id' => session_id }
+        headers = { 'content-type' => JSON_CONTENT_TYPE, 'mcp-session-id' => session_id }
         [200, headers, response]
       end
 
@@ -680,26 +680,26 @@ module FastMcp
       # Response helpers
       def setup_cors_headers
         {
-          'Access-Control-Allow-Origin' => '*',
-          'Access-Control-Allow-Methods' => 'GET, POST, OPTIONS',
-          'Access-Control-Allow-Headers' => 'Content-Type, Accept, MCP-Protocol-Version, MCP-Session-Id',
-          'Access-Control-Max-Age' => '86400',
-          'Content-Type' => 'text/plain'
+          'access-control-allow-origin' => '*',
+          'access-control-allow-methods' => 'GET, POST, OPTIONS',
+          'access-control-allow-headers' => 'Content-Type, Accept, MCP-Protocol-Version, MCP-Session-Id',
+          'access-control-max-age' => '86400',
+          'content-type' => 'text/plain'
         }
       end
 
       def forbidden_response(message)
-        [403, { 'Content-Type' => JSON_CONTENT_TYPE },
+        [403, { 'content-type' => JSON_CONTENT_TYPE },
          [JSON.generate(create_error_response(-32_600, message))]]
       end
 
       def method_not_allowed_response
-        [405, { 'Content-Type' => JSON_CONTENT_TYPE },
+        [405, { 'content-type' => JSON_CONTENT_TYPE },
          [JSON.generate(create_error_response(-32_601, 'Method not allowed'))]]
       end
 
       def protocol_version_error
-        [400, { 'Content-Type' => JSON_CONTENT_TYPE },
+        [400, { 'content-type' => JSON_CONTENT_TYPE },
          [JSON.generate(protocol_version_error_response)]]
       end
 
@@ -720,13 +720,13 @@ module FastMcp
 
       def handle_parse_error(error)
         @logger.error("Invalid JSON in request: #{error.message}")
-        [400, { 'Content-Type' => JSON_CONTENT_TYPE },
+        [400, { 'content-type' => JSON_CONTENT_TYPE },
          [JSON.generate(create_error_response(-32_700, 'Parse error: Invalid JSON'))]]
       end
 
       def handle_internal_error(error)
         @logger.error("Error processing request: #{error.message}")
-        [500, { 'Content-Type' => JSON_CONTENT_TYPE },
+        [500, { 'content-type' => JSON_CONTENT_TYPE },
          [JSON.generate(create_error_response(-32_603, "Internal error: #{error.message}"))]]
       end
 

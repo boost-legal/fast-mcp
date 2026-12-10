@@ -135,8 +135,8 @@ RSpec.describe FastMcp::OAuth::ResourceServer do
       response = resource_server.oauth_error_response('invalid_token', 'Token has expired')
 
       expect(response[0]).to eq(401)
-      expect(response[1]['WWW-Authenticate']).to include('Bearer error="invalid_token"')
-      expect(response[1]['Content-Type']).to eq('application/json')
+      expect(response[1]['www-authenticate']).to include('Bearer error="invalid_token"')
+      expect(response[1]['content-type']).to eq('application/json')
 
       body = JSON.parse(response[2].first)
       expect(body['error']).to eq('invalid_token')
@@ -147,7 +147,7 @@ RSpec.describe FastMcp::OAuth::ResourceServer do
       response = resource_server.oauth_error_response('insufficient_scope', 'Missing mcp:admin scope', 403)
 
       expect(response[0]).to eq(403)
-      expect(response[1]['WWW-Authenticate']).to include('Bearer error="insufficient_scope"')
+      expect(response[1]['www-authenticate']).to include('Bearer error="insufficient_scope"')
 
       body = JSON.parse(response[2].first)
       expect(body['error']).to eq('insufficient_scope')

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 RSpec.describe FastMcp::Transports::AuthenticatedRackTransport do
-  let(:app) { ->(_env) { [200, { 'Content-Type' => 'text/plain' }, ['OK']] } }
+  let(:app) { ->(_env) { [200, { 'content-type' => 'text/plain' }, ['OK']] } }
   let(:server) do
     instance_double(FastMcp::Server, 
       logger: Logger.new(nil), 
@@ -116,7 +116,7 @@ RSpec.describe FastMcp::Transports::AuthenticatedRackTransport do
 
         result = transport.call(env)
         expect(result[0]).to eq(401)
-        expect(result[1]['Content-Type']).to eq('application/json')
+        expect(result[1]['content-type']).to eq('application/json')
 
         response = JSON.parse(result[2].first)
         expect(response['jsonrpc']).to eq('2.0')
@@ -129,7 +129,7 @@ RSpec.describe FastMcp::Transports::AuthenticatedRackTransport do
 
         result = transport.call(env)
         expect(result[0]).to eq(401)
-        expect(result[1]['Content-Type']).to eq('application/json')
+        expect(result[1]['content-type']).to eq('application/json')
 
         response = JSON.parse(result[2].first)
         expect(response['jsonrpc']).to eq('2.0')
@@ -166,7 +166,7 @@ RSpec.describe FastMcp::Transports::AuthenticatedRackTransport do
         # the parent class to return a 404 for unknown MCP endpoints
         result = transport.call(env)
         expect(result[0]).to eq(404)
-        expect(result[1]).to include('Content-Type' => 'application/json')
+        expect(result[1]).to include('content-type' => 'application/json')
 
         response = JSON.parse(result[2].first)
         expect(response['error']['code']).to eq(-32_601) # Method not found error
@@ -326,7 +326,7 @@ RSpec.describe FastMcp::Transports::AuthenticatedRackTransport do
 
         result = transport.call(env)
         expect(result[0]).to eq(403)
-        expect(result[1]['Content-Type']).to eq('application/json')
+        expect(result[1]['content-type']).to eq('application/json')
 
         response = JSON.parse(result[2].first)
         expect(response['jsonrpc']).to eq('2.0')
@@ -346,7 +346,7 @@ RSpec.describe FastMcp::Transports::AuthenticatedRackTransport do
 
         result = transport.call(env)
         expect(result[0]).to eq(403)
-        expect(result[1]['Content-Type']).to eq('application/json')
+        expect(result[1]['content-type']).to eq('application/json')
 
         response = JSON.parse(result[2].first)
         expect(response['jsonrpc']).to eq('2.0')

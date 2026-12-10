@@ -93,8 +93,8 @@ RSpec.describe FastMcp::Transports::AuthenticatedStreamableHttpTransport do
         }
         status, headers, body = transport.call(env)
         expect(status).to eq(401)
-        expect(headers['Content-Type']).to include('application/json')
-        expect(headers['WWW-Authenticate']).to eq('Bearer realm="MCP"')
+        expect(headers['content-type']).to include('application/json')
+        expect(headers['www-authenticate']).to eq('Bearer realm="MCP"')
 
         response_body = JSON.parse(body.first)
         expect(response_body['error']['code']).to eq(-32_000)

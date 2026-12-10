@@ -57,7 +57,7 @@ module FastMcp
           }
         )
 
-        [401, { 'Content-Type' => 'application/json' }, [body]]
+        [401, { 'content-type' => 'application/json' }, [body]]
       end
 
       def extract_request_id(request)

@@ -18,17 +18,17 @@ module FastMcp
       SERVER_ENV_KEY = 'fast_mcp.server'
 
       SSE_HEADERS = {
-        'Content-Type' => 'text/event-stream',
-        'Cache-Control' => 'no-cache, no-store, must-revalidate',
-        'Connection' => 'keep-alive',
-        'X-Accel-Buffering' => 'no', # For Nginx
-        'Access-Control-Allow-Origin' => '*', # Allow CORS
-        'Access-Control-Allow-Methods' => 'GET, OPTIONS',
-        'Access-Control-Allow-Headers' => 'Content-Type',
-        'Access-Control-Max-Age' => '86400', # 24 hours
-        'Keep-Alive' => 'timeout=600', # 10 minutes timeout
-        'Pragma' => 'no-cache',
-        'Expires' => '0'
+        'content-type' => 'text/event-stream',
+        'cache-control' => 'no-cache, no-store, must-revalidate',
+        'connection' => 'keep-alive',
+        'x-accel-buffering' => 'no', # For Nginx
+        'access-control-allow-origin' => '*', # Allow CORS
+        'access-control-allow-methods' => 'GET, OPTIONS',
+        'access-control-allow-headers' => 'Content-Type',
+        'access-control-max-age' => '86400', # 24 hours
+        'keep-alive' => 'timeout=600', # 10 minutes timeout
+        'pragma' => 'no-cache',
+        'expires' => '0'
       }.freeze
 
       attr_reader :app, :path_prefix, :sse_clients, :messages_route, :sse_route, :allowed_origins, :localhost_only,
@@ -247,7 +247,7 @@ module FastMcp
       end
 
       def forbidden_response(message)
-        [403, { 'Content-Type' => 'application/json' },
+        [403, { 'content-type' => 'application/json' },
          [JSON.generate(
            {
              jsonrpc: '2.0',
@@ -262,7 +262,7 @@ module FastMcp
 
       # Return a 404 endpoint not found response
       def endpoint_not_found_response
-        [404, { 'Content-Type' => 'application/json' },
+        [404, { 'content-type' => 'application/json' },
          [JSON.generate(
            {
              jsonrpc: '2.0',
@@ -314,11 +314,11 @@ module FastMcp
       # Set up CORS headers for preflight requests
       def setup_cors_headers
         {
-          'Access-Control-Allow-Origin' => '*',
-          'Access-Control-Allow-Methods' => 'GET, OPTIONS',
-          'Access-Control-Allow-Headers' => 'Content-Type',
-          'Access-Control-Max-Age' => '86400', # 24 hours
-          'Content-Type' => 'text/plain'
+          'access-control-allow-origin' => '*',
+          'access-control-allow-methods' => 'GET, OPTIONS',
+          'access-control-allow-headers' => 'Content-Type',
+          'access-control-max-age' => '86400', # 24 hours
+          'content-type' => 'text/plain'
         }
       end
 
@@ -516,7 +516,7 @@ module FastMcp
         register_sse_client(client_id, stream)
 
         # The controller will handle the streaming
-        [200, SSE_HEADERS, []]
+        [200, SSE_HEADERS.dup, []]
       end
 
       # Handle message POST request with specific server
@@ -546,14 +546,14 @@ module FastMcp
         unless valid_protocol_version?(headers)
           version = headers['mcp-protocol-version']
           error_response = protocol_version_error_response(version)
-          return [400, { 'Content-Type' => 'application/json' }, [JSON.generate(error_response)]]
+          return [400, { 'content-type' => 'application/json' }, [JSON.generate(error_response)]]
         end
 
         # Let the specific server handle the JSON request directly
         response = server.handle_request(body, headers: headers) || []
 
         # Return the JSON response
-        [200, { 'Content-Type' => 'application/json' }, response]
+        [200, { 'content-type' => 'application/json' }, response]
       end
 
       # Return a method not allowed error response
@@ -574,7 +574,7 @@ module FastMcp
       end
 
       def json_rpc_error_response(http_status, code, message, id = nil)
-        [http_status, { 'Content-Type' => 'application/json' },
+        [http_status, { 'content-type' => 'application/json' },
          [JSON.generate(
            {
              jsonrpc: '2.0',

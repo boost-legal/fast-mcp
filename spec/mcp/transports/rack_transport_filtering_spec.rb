@@ -5,7 +5,7 @@ require 'rack'
 
 RSpec.describe 'FastMcp::Transports::RackTransport with filtering' do
   let(:server) { FastMcp::Server.new(name: 'test-server', version: '1.0.0', logger: Logger.new(nil)) }
-  let(:app) { ->(_env) { [200, { 'Content-Type' => 'text/plain' }, ['OK']] } }
+  let(:app) { ->(_env) { [200, { 'content-type' => 'text/plain' }, ['OK']] } }
   let(:transport) { FastMcp::Transports::RackTransport.new(app, server) }
   
   # Define test tools

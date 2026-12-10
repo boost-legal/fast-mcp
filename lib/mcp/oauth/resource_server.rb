@@ -120,8 +120,8 @@ module FastMcp
         [
           status,
           {
-            'Content-Type' => 'application/json',
-            'WWW-Authenticate' => www_authenticate
+            'content-type' => 'application/json',
+            'www-authenticate' => www_authenticate
           },
           [build_error_response_body(error_type, description, error_data)]
         ]
