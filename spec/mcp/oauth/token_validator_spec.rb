@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# The validator calls jwt 3's EncodedToken#verify!; this fork pins jwt ~> 2.7 for boost-api, which doesn't use OAuth.
+JWT_VERIFY_SKIP = JWT::EncodedToken.method_defined?(:verify!) ? nil : 'needs jwt 3 (EncodedToken#verify!)'
+
 RSpec.describe FastMcp::OAuth::TokenValidator do
   let(:logger) { Logger.new(nil) }
   let(:validator) { described_class.new(logger: logger) }
@@ -59,6 +62,8 @@ RSpec.describe FastMcp::OAuth::TokenValidator do
     end
 
     context 'with JWT tokens' do
+      before { skip JWT_VERIFY_SKIP if JWT_VERIFY_SKIP }
+
       let(:valid_jwt_header) { Base64.urlsafe_encode64(JSON.generate(typ: 'JWT', alg: 'HS256')) }
       let(:valid_payload) do
         {
@@ -220,6 +225,8 @@ RSpec.describe FastMcp::OAuth::TokenValidator do
   end
 
   describe 'error handling' do
+    before { skip JWT_VERIFY_SKIP if JWT_VERIFY_SKIP }
+
     let(:logger_output) { StringIO.new }
     let(:logger) { Logger.new(logger_output) }
     let(:validator) { described_class.new(logger: logger, hmac_secret: 'lol') }

@@ -259,7 +259,7 @@ RSpec.describe 'MCP Server Integration' do
     end
 
     context 'with RackTransport' do
-      let(:app) { ->(_env) { [200, { 'Content-Type' => 'text/plain' }, ['OK']] } }
+      let(:app) { ->(_env) { [200, { 'content-type' => 'text/plain' }, ['OK']] } }
       let(:rack_transport) { FastMcp::Transports::RackTransport.new(app, server, localhost_only: true) }
 
       before do
@@ -279,7 +279,7 @@ RSpec.describe 'MCP Server Integration' do
         result = rack_transport.call(env)
 
         expect(result[0]).to eq(400)
-        expect(result[1]['Content-Type']).to eq('application/json')
+        expect(result[1]['content-type']).to eq('application/json')
 
         response = JSON.parse(result[2].first)
         expect(response['jsonrpc']).to eq('2.0')

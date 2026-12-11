@@ -56,8 +56,8 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
           .and_return([
             401,
             {
-              'Content-Type' => 'application/json',
-              'WWW-Authenticate' => 'Bearer error="invalid_request"'
+              'content-type' => 'application/json',
+              'www-authenticate' => 'Bearer error="invalid_request"'
             },
             [JSON.generate({ error: 'invalid_request', error_description: 'Missing authentication token' })]
           ])
@@ -65,9 +65,9 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
         status, headers, _body = oauth_transport.call(env)
 
         expect(status).to eq(401)
-        expect(headers['WWW-Authenticate']).not_to be_nil
-        expect(headers['WWW-Authenticate']).to include('Bearer')
-        expect(headers['WWW-Authenticate']).to include('error="invalid_request"')
+        expect(headers['www-authenticate']).not_to be_nil
+        expect(headers['www-authenticate']).to include('Bearer')
+        expect(headers['www-authenticate']).to include('error="invalid_request"')
       end
     end
 
@@ -93,8 +93,8 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
           .and_return([
             401,
             {
-              'Content-Type' => 'application/json',
-              'WWW-Authenticate' => 'Bearer error="invalid_request"'
+              'content-type' => 'application/json',
+              'www-authenticate' => 'Bearer error="invalid_request"'
             },
             [JSON.generate({ error: 'invalid_request', error_description: 'Invalid or expired token' })]
           ])
@@ -102,7 +102,7 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
         status, headers, _body = oauth_transport.call(env)
 
         expect(status).to eq(401)
-        www_auth = headers['WWW-Authenticate']
+        www_auth = headers['www-authenticate']
         expect(www_auth).to include('Bearer')
         expect(www_auth).to include('error="invalid_request"')
       end
@@ -139,8 +139,8 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
           .and_return([
             403,
             {
-              'Content-Type' => 'application/json',
-              'WWW-Authenticate' => 'Bearer error="invalid_scope", error_description="Required scope: mcp:tools"'
+              'content-type' => 'application/json',
+              'www-authenticate' => 'Bearer error="invalid_scope", error_description="Required scope: mcp:tools"'
             },
             [JSON.generate({ error: 'invalid_scope', error_description: 'Required scope: mcp:tools' })]
           ])
@@ -148,7 +148,7 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
         status, headers, _body = oauth_transport.call(env)
 
         expect(status).to eq(403)
-        www_auth = headers['WWW-Authenticate']
+        www_auth = headers['www-authenticate']
         expect(www_auth).to include('Bearer')
         expect(www_auth).to include('error="invalid_scope"')
       end
@@ -190,8 +190,8 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
           .and_return([
             401,
             {
-              'Content-Type' => 'application/json',
-              'WWW-Authenticate' => 'Bearer error="invalid_request"'
+              'content-type' => 'application/json',
+              'www-authenticate' => 'Bearer error="invalid_request"'
             },
             [JSON.generate({ error: 'invalid_request' })]
           ])
@@ -234,7 +234,7 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
           .with('Missing authentication token', status: 401)
           .and_return([
             401,
-            { 'Content-Type' => 'application/json' },
+            { 'content-type' => 'application/json' },
             [JSON.generate({ error: 'invalid_request' })]
           ])
 
@@ -264,7 +264,7 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
           .with('Invalid or expired token', status: 401)
           .and_return([
             401,
-            { 'Content-Type' => 'application/json' },
+            { 'content-type' => 'application/json' },
             [JSON.generate({ error: 'invalid_request' })]
           ])
 
@@ -302,7 +302,7 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
           .with('mcp:tools', status: 403)
           .and_return([
             403,
-            { 'Content-Type' => 'application/json' },
+            { 'content-type' => 'application/json' },
             [JSON.generate({ error: 'invalid_scope' })]
           ])
 
@@ -340,7 +340,7 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
           .with('unexpected character: \'invalid-json\' at line 1 column 1')
           .and_return([
             400,
-            { 'Content-Type' => 'application/json' },
+            { 'content-type' => 'application/json' },
             [JSON.generate({
               error: 'server_error',
               error_description: 'unexpected character: \'invalid-json\' at line 1 column 1'
@@ -380,7 +380,7 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
       status, headers, body = oauth_transport.call(env)
 
       expect(status).to eq(200)
-      expect(headers['Content-Type']).to eq('application/json')
+      expect(headers['content-type']).to eq('application/json')
 
       response_data = JSON.parse(body.first)
       expect(response_data['resource']).to eq('https://mcp-server.example.com')
@@ -398,7 +398,7 @@ RSpec.describe 'OAuth 2.1 Resource Server Compliance' do
       status, headers, _body = oauth_transport.call(env)
 
       expect(status).to eq(405)
-      expect(headers['Allow']).to eq('GET')
+      expect(headers['allow']).to eq('GET')
     end
   end
 

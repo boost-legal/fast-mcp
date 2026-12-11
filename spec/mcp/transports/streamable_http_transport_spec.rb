@@ -61,8 +61,8 @@ RSpec.describe FastMcp::Transports::StreamableHttpTransport do
           }
           status, headers, _body = transport.call(env)
           expect(status).to eq(200)
-          expect(headers['Access-Control-Allow-Origin']).to eq('*')
-          expect(headers['Access-Control-Allow-Methods']).to include('GET', 'POST')
+          expect(headers['access-control-allow-origin']).to eq('*')
+          expect(headers['access-control-allow-methods']).to include('GET', 'POST')
         end
       end
 
@@ -76,7 +76,7 @@ RSpec.describe FastMcp::Transports::StreamableHttpTransport do
             }
             status, headers, body = transport.call(env)
             expect(status).to eq(400)
-            expect(headers['Content-Type']).to include('application/json')
+            expect(headers['content-type']).to include('application/json')
             
             response_body = JSON.parse(body.first)
             expect(response_body['error']['code']).to eq(-32_600)
@@ -96,7 +96,7 @@ RSpec.describe FastMcp::Transports::StreamableHttpTransport do
             
             # Without rack.hijack support, it should return basic SSE response
             expect(status).to eq(200)
-            expect(headers['Content-Type']).to include('text/event-stream')
+            expect(headers['content-type']).to include('text/event-stream')
           end
         end
       end
@@ -134,7 +134,7 @@ RSpec.describe FastMcp::Transports::StreamableHttpTransport do
             status, headers, _body = transport.call(env)
 
             expect(status).to eq(200)
-            expect(headers['Content-Type']).to include('application/json')
+            expect(headers['content-type']).to include('application/json')
           end
 
           it 'returns 202 for notifications (no response)' do
@@ -457,8 +457,8 @@ RSpec.describe FastMcp::Transports::StreamableHttpTransport do
 
         status, headers, _body = single_response_transport.call(env)
         expect(status).to eq(200)
-        expect(headers).to have_key('MCP-Session-Id')
-        expect(headers['MCP-Session-Id']).to match(/\A[a-zA-Z0-9]{32}\z/)
+        expect(headers).to have_key('mcp-session-id')
+        expect(headers['mcp-session-id']).to match(/\A[a-zA-Z0-9]{32}\z/)
       end
 
       it 'includes MCP-Session-Id header in notification responses' do
@@ -482,8 +482,8 @@ RSpec.describe FastMcp::Transports::StreamableHttpTransport do
 
         status, headers, _body = notification_transport.call(env)
         expect(status).to eq(202)
-        expect(headers).to have_key('MCP-Session-Id')
-        expect(headers['MCP-Session-Id']).to match(/\A[a-zA-Z0-9]{32}\z/)
+        expect(headers).to have_key('mcp-session-id')
+        expect(headers['mcp-session-id']).to match(/\A[a-zA-Z0-9]{32}\z/)
       end
 
       it 'respects existing MCP-Session-Id from client requests' do
@@ -510,7 +510,7 @@ RSpec.describe FastMcp::Transports::StreamableHttpTransport do
 
         status, headers, _body = single_response_transport.call(env)
         expect(status).to eq(200)
-        expect(headers['MCP-Session-Id']).to eq(existing_session_id)
+        expect(headers['mcp-session-id']).to eq(existing_session_id)
       end
     end
 
@@ -518,7 +518,7 @@ RSpec.describe FastMcp::Transports::StreamableHttpTransport do
     describe 'CORS header updates' do
       it 'includes MCP-Session-Id in allowed CORS headers' do
         cors_headers = transport.send(:setup_cors_headers)
-        expect(cors_headers['Access-Control-Allow-Headers']).to include('MCP-Session-Id')
+        expect(cors_headers['access-control-allow-headers']).to include('MCP-Session-Id')
       end
     end
   end

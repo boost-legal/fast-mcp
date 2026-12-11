@@ -103,7 +103,7 @@ RSpec.describe FastMcp::Transports::OAuthStreamableHttpTransport do
           .with('Invalid token', status: 401)
           .and_return([
             401,
-            { 'Content-Type' => 'application/json', 'WWW-Authenticate' => 'Bearer error="invalid_token"' },
+            { 'content-type' => 'application/json', 'www-authenticate' => 'Bearer error="invalid_token"' },
             [JSON.generate({ error: { code: -32_000, message: 'Invalid token' } })]
           ])
       end
@@ -118,7 +118,7 @@ RSpec.describe FastMcp::Transports::OAuthStreamableHttpTransport do
 
         status, headers, body = transport.call(env)
         expect(status).to eq(401)
-        expect(headers['WWW-Authenticate']).to include('Bearer error="invalid_token"')
+        expect(headers['www-authenticate']).to include('Bearer error="invalid_token"')
       end
     end
 
@@ -141,7 +141,7 @@ RSpec.describe FastMcp::Transports::OAuthStreamableHttpTransport do
           .with('mcp:tools', status: 403)
           .and_return([
             403,
-            { 'Content-Type' => 'application/json' },
+            { 'content-type' => 'application/json' },
             [JSON.generate({
               jsonrpc: '2.0',
               error: { code: -32_000, message: 'Required scope: mcp:tools' },
@@ -281,7 +281,7 @@ RSpec.describe FastMcp::Transports::OAuthStreamableHttpTransport do
 
       status, headers, _body = transport.call(env)
       expect(status).to eq(200)
-      expect(headers['Content-Type']).to include('text/event-stream')
+      expect(headers['content-type']).to include('text/event-stream')
     end
   end
 

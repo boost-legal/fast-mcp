@@ -57,7 +57,7 @@ module FastMcp
       def handle_oauth_protected_resource_metadata(request)
         # Only GET method is allowed for metadata endpoint
         unless request.request_method == 'GET'
-          return [405, { 'Content-Type' => JSON_CONTENT_TYPE, 'Allow' => 'GET' },
+          return [405, { 'content-type' => JSON_CONTENT_TYPE, 'allow' => 'GET' },
                   [JSON.generate(create_error_response(-32_601, 'Method not allowed'))]]
         end
 
@@ -87,8 +87,8 @@ module FastMcp
         @logger.debug("Serving OAuth protected resource metadata: #{metadata}")
 
         headers = {
-          'Content-Type' => JSON_CONTENT_TYPE,
-          'Cache-Control' => 'public, max-age=3600'
+          'content-type' => JSON_CONTENT_TYPE,
+          'cache-control' => 'public, max-age=3600'
         }
 
         [200, headers, [JSON.generate(metadata)]]
@@ -136,7 +136,7 @@ module FastMcp
 
         # Determine response handling
         if response.nil? || response.empty?
-          [202, { 'Content-Type' => JSON_CONTENT_TYPE }, ['']]
+          [202, { 'content-type' => JSON_CONTENT_TYPE }, ['']]
         else
           handle_json_rpc_response(response, request)
         end

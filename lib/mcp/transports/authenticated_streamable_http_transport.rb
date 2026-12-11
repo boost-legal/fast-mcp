@@ -93,8 +93,8 @@ module FastMcp
 
         [401,
          {
-           'Content-Type' => JSON_CONTENT_TYPE,
-           'WWW-Authenticate' => 'Bearer realm="MCP"'
+           'content-type' => JSON_CONTENT_TYPE,
+           'www-authenticate' => 'Bearer realm="MCP"'
          },
          [JSON.generate(error_response)]]
       end
